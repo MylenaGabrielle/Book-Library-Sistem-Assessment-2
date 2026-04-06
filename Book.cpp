@@ -5,7 +5,7 @@ Book:: Book(){
     author = "";
     ISBN = "";
     dateAdd = "";
-    availability = "";
+    availability = true;
 
 }
 
@@ -27,9 +27,7 @@ void Book:: displayBookDetails(){
     cout << "Availability: " << (availability? "Available" : "Borrowed") << endl;
 }
 
-string Book:: 
-
-bool Book:: borrowBook(){
+bool Book::borrowBook(){
     if(availability){
         availability = false;
         return true;
@@ -37,11 +35,11 @@ bool Book:: borrowBook(){
     return false;
 }
 
-bool Book:: returnBook(){
+void Book:: returnBook(){
     availability = true;
 }
 
-string Book:: getINSB(){
+string Book::getISBN(){
     return ISBN;
 }
 
@@ -49,7 +47,7 @@ bool Book:: isAvailable(){
     return availability;
 }
 
-void Book:: sortBookByISBN(Book books[]; int size){
+void Book:: sortBookByISBN(Book books[], int size){
     for (int i = 0; i < size - 1; i++) {
         for (int j = 0; j < size - i - 1; j++) {
             if (books[j].getISBN() > books[j + 1].getISBN()) {

@@ -16,9 +16,9 @@ class Book {
     Book();
     void setBookDetails(string t, string a, string i, bool av, string d);
     void displayBookDetails();
-    void borrowBook();
+    bool borrowBook();
     void returnBook();
     string getISBN();
     bool isAvailable();
     static void sortBookByISBN(Book books[], int size);
-}
+};
