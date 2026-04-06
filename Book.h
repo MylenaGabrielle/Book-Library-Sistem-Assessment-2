@@ -1,3 +1,7 @@
+#include <iostream>
+#include <string>
+#pragma once
+
 using namespace std;
 
 class Book {
@@ -14,8 +18,7 @@ class Book {
     void displayBookDetails();
     void borrowBook();
     void returnBook();
-    void sortBookData();
-
-
-
+    string getISBN();
+    bool isAvailable();
+    static void sortBookByISBN(Book books[], int size);
 }
