@@ -22,13 +22,19 @@ int main(){
     Book::sortBookByISBN(books, SIZE);
 
     while (true) {
-        cout << "Enter ISBN to borrow a book (0 to exit): ";
-        cin >> inputISBN;
+        int option;
+        cout << "1 - Borrow a book" << endl;
+        cout << "2 - Return a book" << endl;
+        cout << "0 - Exit" << endl;
+        cin >> option;
 
-        if (inputISBN == "0") {
+        if (option == 0) {
             cout << "Program ended." << endl;
             break;
         }
+
+        cout << "Enter ISBN: ";
+        cin >> inputISBN;
 
         found = false;
 
