@@ -42,16 +42,21 @@ int main(){
             if (books[i].getISBN() == inputISBN) {
                 found = true;
 
-                if (books[i].isAvailable()) {
+                if(option ==1){
+                    if (books[i].isAvailable()) {
                     books[i].borrowBook();
                     cout << "Book borrowed successfully!" << endl;
-                    books[i].displayBookDetails();
                 } else {
                     cout << "Book unavailable!" << endl;
-                    books[i].displayBookDetails();
                 }
-                break;
+            } else if (option ==2){
+                books[i].returnBook();
+                cout << "Book returned successfully!" << endl;
+            } else {
+                cout << "Invalid option" << endl;
             }
+            books[i].displayBookDetails();
+            break;
         }
 
         if (!found) {
